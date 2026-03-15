@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Ruri AI Generator</title>
+    <style>
+        body { background: #111; color: #f5c2e7; font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        input { padding: 10px; border: 2px solid #f5c2e7; background: #222; color: white; width: 300px; border-radius: 5px; }
+        button { padding: 10px 20px; background: #f5c2e7; border: none; cursor: pointer; font-weight: bold; margin-top: 10px; border-radius: 5px; }
+        #result { margin-top: 20px; max-width: 500px; border-radius: 10px; box-shadow: 0 0 20px rgba(245, 194, 231, 0.3); display: none; }
+        .loading { display: none; color: #888; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Miyabi Generator</h1>
+    <input type="text" id="prompt" placeholder="Опиши арт (наприклад: messy anime style)...">
+    <button onclick="generate()">Згенерувати</button>
+    <div class="loading" id="loader">Створюю твій vibe...</div>
+    <img id="result" src="" alt="AI Result">
+
+    <script>
+        function generate() {
+            const prompt = document.getElementById('prompt').value;
+            const img = document.getElementById('result');
+            const loader = document.getElementById('loader');
+            
+            if (!prompt) return;
+
+            loader.style.display = 'block';
+            img.style.display = 'none';
+
+            // Оптимізований промпт під твій стиль
+            const finalPrompt = encodeURIComponent(prompt + ", messy anime style, high contrast, detailed");
+            const url = `https://pollinations.ai/p/${finalPrompt}?width=512&height=512&seed=${Math.floor(Math.random() * 1000)}&nologo=true`;
+
+            img.src = url;
+            img.onload = () => {
+                loader.style.display = 'none';
+                img.style.display = 'block';
+            };
+        }
+    </script>
+</body>
+</html>
